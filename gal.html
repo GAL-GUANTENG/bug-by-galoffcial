@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAL OFFICIAL - System Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #050801;
+            --accent-lime: #a3e635;
+            --accent-glow: rgba(163, 230, 53, 0.4);
+            --card-bg: rgba(13, 26, 5, 0.95);
+            --input-bg: rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 10%, #0d1a05 0%, #050801 80%);
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border: 1px solid rgba(163, 230, 53, 0.2);
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            text-align: center;
+            backdrop-filter: blur(15px);
+        }
+
+        .brand-title { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; letter-spacing: 3px; margin: 15px 0; color: white; }
+        
+        .banner-anime {
+            width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(163, 230, 53, 0.3);
+            transform: skewX(-8deg); margin-bottom: 25px;
+        }
+        .banner-anime img { width: 115%; height: 90px; object-fit: cover; transform: skewX(8deg) scale(1.1); margin-left: -7%; }
+
+        /* Form Styling */
+        .input-group { position: relative; text-align: left; margin-bottom: 15px; }
+        .input-box {
+            width: 100%; background: var(--input-bg); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 14px 14px 45px; border-radius: 12px; color: #fff; font-family: inherit; outline: none;
+        }
+        .input-group i { position: absolute; left: 15px; bottom: 14px; color: var(--accent-lime); }
+
+        .btn-action {
+            width: 100%; background: linear-gradient(90deg, #a3e635, #65a30d); border: none;
+            padding: 16px; border-radius: 12px; color: #000; font-family: 'Orbitron', sans-serif;
+            font-weight: 900; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+
+        /* Dashboard & Table */
+        .menu-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 20px; }
+        .menu-table td { 
+            padding: 15px; background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(163, 230, 53, 0.1); border-radius: 15px; 
+            cursor: pointer; transition: 0.3s;
+        }
+        .menu-table td:hover { border-color: var(--accent-lime); background: rgba(163, 230, 53, 0.1); }
+
+        select.input-box { appearance: none; cursor: pointer; }
+
+        #success-msg { color: var(--accent-lime); font-weight: bold; margin-top: 15px; font-family: 'Orbitron'; display: none; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div style="margin-bottom: 20px;">
+            <img src="https://files.catbox.moe/ot66rp.jpg" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-lime); box-shadow: 0 0 15px var(--accent-glow);">
+            <h1 class="brand-title">GAL OFFICIAL</h1>
+        </div>
+
+        <div id="login-section">
+            <div class="banner-anime">
+                <img src="https://c.top4top.io/p_3337f7n811.jpg" alt="Banner">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-user-ninja"></i>
+                <input type="text" id="username" class="input-box" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" class="input-box" placeholder="Password">
+            </div>
+            <button class="btn-action" onclick="handleLogin()">INITIALIZE LOGIN</button>
+        </div>
+
+        <div id="dashboard-menu" class="hidden">
+            <h3 style="color: var(--accent-lime); font-size: 0.8rem; letter-spacing: 2px;">SYSTEM DASHBOARD</h3>
+            <table class="menu-table">
+                <tr onclick="showStep(1)">
+                    <td><i class="fas fa-phone-alt" style="color: var(--accent-lime);"></i><br><small>MASUKKAN NOMOR</small></td>
+                </tr>
+                <tr onclick="showStep(2)">
+                    <td><i class="fas fa-bug" style="color: var(--accent-lime);"></i><br><small>MENU BUG</small></td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="bug-nav" class="hidden" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <div class="input-group">
+                <i class="fas fa-hashtag"></i>
+                <input type="number" id="target-number" class="input-box" placeholder="628xxxxxx">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-virus"></i>
+                <select id="bug-type" class="input-box">
+                    <option value="" disabled selected>PILIH MENU BUG</option>
+                    <option value="DELAY HARD">DELAY HARD</option>
+                    <option value="BLNK X DELAY">BLNK X DELAY</option>
+                    <option value="FORCLOSE IOS">FORCLOSE IOS</option>
+                    <option value="CRASH IOS">CRASH IOS</option>
+                    <option value="FORCLOSE ANDRO">FORCLOSE ANDRO</option>
+                </select>
+            </div>
+            
+            <div id="send-table" style="margin-top: 10px;">
+                <button class="btn-action" onclick="sendBug()" style="background: #991b1b; color: white;">
+                    KIRIM BUG <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div id="success-msg">BUG SUCSES!!</div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            // Username: gal, Password: 1
+            if (u === "gal" && p === "1") {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('dashboard-menu').classList.remove('hidden');
+            } else {
+                alert("ACCESS DENIED!");
+            }
+        }
+
+        function showStep(step) {
+            document.getElementById('bug-nav').classList.remove('hidden');
+            if(step === 1) document.getElementById('target-number').focus();
+            if(step === 2) document.getElementById('bug-type').focus();
+        }
+
+        function sendBug() {
+            const num = document.getElementById('target-number').value;
+            const type = document.getElementById('bug-type').value;
+
+            if (num && type) {
+                const btn = document.querySelector('#send-table .btn-action');
+                btn.innerHTML = "SENDING...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('success-msg').style.display = 'block';
+                    btn.innerHTML = "SENT SUCCESS";
+                }, 2000);
+            } else {
+                alert("Lengkapi nomor dan jenis bug!");
+            }
+        }
+    </script>
+</body>
+</html>
